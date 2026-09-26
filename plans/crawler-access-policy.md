@@ -29,7 +29,7 @@ repository—anyone reading `public/robots.txt` would conclude the site was full
 open. The point of this document is that the policy is now chosen rather than
 inherited, whichever way it points.
 
-**Current state (2026-08-19): the managed block is disabled.** Cloudflare's
+**Current state (reverified 2026-09-26): the managed block is disabled.** Cloudflare's
 "Manage your robots.txt" control is set to *Disable robots.txt configuration*
 (`is_robots_txt_managed: false`, `cf_robots_variant: "off"` on zone
 `2ea6932e7a6e86434297873a191bb123`). The served file is now the build output of
@@ -99,6 +99,22 @@ conclusion.
   `curl -fsS https://nathanpayne.com/robots.txt`
 - Cloudflare caches robots.txt for 4 hours (`cache-control: max-age=14400`);
   re-check after that window before concluding a change did not take.
+
+## Account-Wide Traffic Controls (2026-09-26)
+
+The owner chose to keep Cloudflare's proxy and existing redirects while removing configurable Cloudflare traffic blocks across all 15 zones in the NathanPayne.com account:
+
+- `fiveacross.app`, `fiveacrossbingo.com`, `forthestorybingo.com`, `gaycruisebingo.com`, and `groupchatbingo.com`
+- `matchline.app`, `nathanpayne.com`, `nathanpayne.net`, `overridebroadway.com`, and `paynelock.com`
+- `plottwistbingo.com`, `signalspend.com`, `sterlingtadlock.com`, `tadlockpsychiatry.com`, and `vacaybingo.com`
+
+Each zone has Browser Integrity Check set to `off` and Security Level set to `essentially_off`, the lowest value available on these Free-plan zones (`off` is Enterprise-only). Each zone's `http_request_firewall_custom` entry point contains one enabled rule with expression `true` that skips the managed WAF, rate limiting, and Super Bot Fight Mode phases. Bot Fight Mode and the AI bot protection controls are disabled, and no Cloudflare-managed robots.txt block was served by `nathanpayne.com`.
+
+The live `Python-urllib/3.14` request for `/blog/the-product-did-not-travel/` returned Cloudflare HTTP 403 before the change and HTTP 200 afterward. API readback confirmed the settings and skip rule on all 15 zones. Some zones have no apex DNS record, so they cannot be smoke-tested at their apex until they are configured.
+
+The unused Squarespace site on `nathanpayne.net` was replaced by a Cloudflare 301 redirect from the apex and `www` to `https://nathanpayne.com`, preserving paths and query strings. Its apex DNS now uses a proxied reserved placeholder address, `www` points to the apex, and the Squarespace `_domainconnect` record was removed. The Google MX records were retained. A live request to `https://nathanpayne.net/robots.txt` follows the redirect to this site's permissive crawler policy.
+
+Cloudflare's always-on DDoS protection and request validation can still act while the proxy remains in place. This configuration removes the identified, configurable blocks; it cannot promise that Cloudflare will never block a request. A literal absence of Cloudflare HTTP filtering would require moving proxied hostnames to DNS-only service and replacing the redirects and other edge behavior first.
 
 ## Revisit when
 
