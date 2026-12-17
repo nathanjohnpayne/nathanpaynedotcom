@@ -33,7 +33,7 @@
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.66.0",
     "acorn": "8.19.2",
-    "astro": "7.4.4",
+    "astro": "7.5.2",
     "css-tree": "^3.2.1",
     "eslint": "^10.17.0",
     "eslint-plugin-astro": "^3.2.3",
