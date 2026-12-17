@@ -111,7 +111,14 @@ describe('Resume — route & build', () => {
     expect(countMd('education'), 'expected 1 education entry').toBe(1);
     expect(countMd('myself'), 'expected 1 myself entry').toBe(1);
     const skills = readdirSync(join(CONTENT, 'skills')).filter((f) => /\.ya?ml$/.test(f));
-    expect(skills.length, 'expected 5 skill categories').toBe(5);
+    // Four since 2026-12: the canonical résumé dropped its Domains row, and
+    // § Content fidelity means the site drops it with it.
+    expect(skills.sort(), 'expected the canonical four skill categories').toEqual([
+      'ai-augmented-development.yaml',
+      'analytics-operations.yaml',
+      'product-platform.yaml',
+      'technical.yaml',
+    ]);
   });
 
   it('resumeProjects is a distinct collection — the projects collection is untouched', () => {
