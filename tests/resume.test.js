@@ -283,7 +283,7 @@ describe('Resume — page structure', () => {
     expect(exp.querySelector('ul li'), 'experience should render <ul><li> bullets').not.toBeNull();
   });
 
-  it('closes the two Disney roles on an "In the press" row built from frontmatter (#1595)', () => {
+  it('closes the two Disney roles and AJ+ on an "In the press" row built from frontmatter (#1595)', () => {
     // The row is data-driven: each entry's `press` frontmatter is the whole
     // source, so the expectation is read from the same files rather than
     // restated here. Entries are matched to articles by order — the section
@@ -338,8 +338,9 @@ describe('Resume — page structure', () => {
     expect(withPress).toEqual([
       'Disney Entertainment and ESPN Product & Technology',
       'Disney Streaming',
+      'AJ+',
     ]);
-    expect(document.querySelectorAll('.resume-press__list a').length).toBe(4);
+    expect(document.querySelectorAll('.resume-press__list a').length).toBe(6);
   });
 
   it('renders seven Projects, each with an <h3>', () => {
@@ -1331,7 +1332,7 @@ describe('Resume — downloadable PDF', () => {
         const fm = parseFrontmatter(readFileSync(join(CONTENT, 'experience', f), 'utf-8'));
         return Array.isArray(fm.press) ? fm.press : [];
       });
-    expect(press.length, 'no press frontmatter found — this test would prove nothing').toBe(4);
+    expect(press.length, 'no press frontmatter found — this test would prove nothing').toBe(6);
 
     // Link annotations are written in the clear, so a press URL that printed
     // would show up as a /URI. Host equality, not a substring test.
