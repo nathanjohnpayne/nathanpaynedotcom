@@ -24,5 +24,4 @@ export const EXPECTED_HOMEPAGE_WRITING = [
   'the-product-did-not-travel',
   'every-reviewer-was-right',
   'agent-approval-workflow-genesis-of-mergepath',
-  'html-mockups-as-spec',
 ];

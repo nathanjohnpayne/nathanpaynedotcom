@@ -3,7 +3,7 @@ export const BLOG_CATEGORIES = ['Agent Systems', 'Building This Site'] as const;
 export type BlogCategory = (typeof BLOG_CATEGORIES)[number];
 
 /** The Mondrian About panel has room for this many Writing links. */
-export const HOMEPAGE_WRITING_LIMIT = 5;
+export const HOMEPAGE_WRITING_LIMIT = 4;
 
 interface EditorialBlogPost {
   data: {

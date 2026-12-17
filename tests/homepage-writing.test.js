@@ -26,7 +26,7 @@ const CONTENT_DIR = resolve(__dirname, '../src/content/blog');
 
 // Mirrors HOMEPAGE_WRITING_LIMIT in src/lib/blog-order.ts, which the schema
 // also enforces as the maximum `homepageRank`.
-const WRITING_LIST_LIMIT = 5;
+const WRITING_LIST_LIMIT = 4;
 
 const allPosts = findBlogMarkdownFiles(CONTENT_DIR).map((filePath) => ({
   slug: blogSlugFromPath(filePath, CONTENT_DIR),
