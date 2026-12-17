@@ -5,7 +5,6 @@ shortTitle: "Agent Approval Workflow"
 description: "The agents knew the review rule and still pushed straight to main. I added branch rules, reviewer identities, and automated outside review to make the process harder to skip. Three weeks of failures became the system behind Mergepath, with each control's limits spelled out."
 seoDescription: "How AI coding agents skip review, and the layered enforcement behind Mergepath: branch rules, reviewer identities, and automated Codex review."
 category: "Agent Systems"
-homepageRank: 4
 author: "Nathan Payne"
 date: 2026-04-16
 tags: ["AI", "Engineering", "Product", "Systems", "Code Review"]
