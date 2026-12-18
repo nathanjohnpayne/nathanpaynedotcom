@@ -8,10 +8,10 @@ order: 4
 website: "ajplus.net"
 compact: true
 press:
-  - outlet: "Yahoo Finance"
+  - outlet: "MediaPost"
     year: 2014
-    title: "Al Jazeera just soft-launched its AJ+ online video network"
-    url: "https://finance.yahoo.com/news/al-jazeera-just-soft-launched-192817185.html"
+    title: "Al Jazeera Debuts AJ+ App"
+    url: "https://www.mediapost.com/publications/article/234161/al-jazeera-debuts-aj-app.html"
   - outlet: "Variety"
     year: 2015
     title: "How Al Jazeera’s AJ+ Became One of the Biggest Video Publishers on Facebook"
