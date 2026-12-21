@@ -31,7 +31,7 @@
     "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.8",
     "@eslint/js": "^10.0.1",
-    "@playwright/test": "^1.66.0",
+    "@playwright/test": "^1.66.1",
     "acorn": "8.19.2",
     "astro": "7.4.4",
     "css-tree": "^3.2.1",
