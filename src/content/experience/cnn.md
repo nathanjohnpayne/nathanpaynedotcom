@@ -7,6 +7,15 @@ endYear: 2012
 order: 6
 website: "cnn.com"
 compact: true
+press:
+  - outlet: "The Guardian"
+    year: 2007
+    title: "Democratic presidential debate"
+    url: "https://www.theguardian.com/world/2007/jul/23/uselections2008.usa"
+  - outlet: "TV Technology"
+    year: 2008
+    title: "CNN's Hologram: The Science Behind the Magic"
+    url: "https://www.tvtechnology.com/news/cnn39s-hologram-the-science-behind-the-magic"
 highlights:
   magic-wall: "Conceived and led the CNN Magic Wall—the multi-touch platform used on-air for historical and real-time news data."
 ---
