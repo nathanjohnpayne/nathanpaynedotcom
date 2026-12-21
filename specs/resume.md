@@ -194,7 +194,7 @@ An Experience entry may close on an **"In the press" row** (`.resume-press`, #15
 - **Markup.** After the entry's `.resume-prose`: a `.resume-press__label` ("In the press:") and a `.resume-press__list` with one `<li>` per article—the headline as an external link (`target="_blank" rel="noopener"`, closing on the `↗` of the navigation vocabulary) followed by a `.resume-press__source` reading `· Outlet, year`. It shares the Writing section's label-and-list rules, so it introduces no new visual grammar.
 - **Headlines take house dash style.** A headline is quoted as published except for its dashes: a spaced em dash is closed, because the page-wide sweep (§ Dash punctuation) admits no spaced dash and a headline is not an official name.
 - **Screen-only.** `.resume-press` is in the `@media print` hide list, and the PDF is rendered from that cascade, so no press headline, outlet or URL reaches paper or `Nathan-Payne-Resume.pdf`. `tests/resume.test.js` asserts the hide rule, the absence of every press host from the PDF's link annotations, and the absence of every headline from its text.
-- **Which entries carry one** is a content decision. Today the two Disney roles and AJ+ do, two articles each; an entry with no `press` renders no shell.
+- **Which entries carry one** is a content decision. Today five entries do: the two Disney roles, AJ+ and CNN carry two articles each, and Current TV carries one; an entry with no `press` renders no shell.
 
 ## Downloadable PDF
 
