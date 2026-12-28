@@ -2105,6 +2105,28 @@ describe('Resume — skim weighting', () => {
   it('keeps the CNN Magic Wall on the page', () => {
     expect(document.querySelector('.resume-experience').textContent).toContain('Magic Wall');
   });
+
+  it('states the PR cycle-time result as the average, and never as a weekly executive metric', () => {
+    const text = document.querySelector('.resume-experience').textContent.replace(/\s+/g, ' ');
+    expect(text).toContain('cutting average PR cycle time from 7.4 days to 4');
+    expect(text).not.toMatch(/median PR cycle time/i);
+    expect(text).not.toMatch(/PR cycle time to executives/i);
+
+    // The bullet itself, so the metric cannot return elsewhere in its list.
+    const health = [...document.querySelectorAll('.resume-experience li')].filter((li) =>
+      li.textContent.includes('Owned platform health reporting'),
+    );
+    expect(health).toHaveLength(1);
+    expect(health[0].textContent).toContain('to executives every week');
+    expect(health[0].textContent).not.toMatch(/cycle time/i);
+  });
+
+  it('names the AJ+ support team and the ServiceNow replacement', () => {
+    const text = document.querySelector('.resume-experience').textContent.replace(/\s+/g, ' ');
+    expect(text).toContain(
+      'Led a team of about 15 supporting IT and broadcast around the clock, and replaced a small-business help desk tool with ServiceNow.',
+    );
+  });
 });
 
 // Every project entry is one paragraph of 190–280 characters of rendered text
