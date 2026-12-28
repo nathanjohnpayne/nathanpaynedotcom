@@ -2111,6 +2111,14 @@ describe('Resume — skim weighting', () => {
     expect(text).toContain('cutting average PR cycle time from 7.4 days to 4');
     expect(text).not.toMatch(/median PR cycle time/i);
     expect(text).not.toMatch(/PR cycle time to executives/i);
+
+    // The bullet itself, so the metric cannot return elsewhere in its list.
+    const health = [...document.querySelectorAll('.resume-experience li')].filter((li) =>
+      li.textContent.includes('Owned platform health reporting'),
+    );
+    expect(health).toHaveLength(1);
+    expect(health[0].textContent).toContain('to executives every week');
+    expect(health[0].textContent).not.toMatch(/cycle time/i);
   });
 
   it('names the AJ+ support team and the ServiceNow replacement', () => {
