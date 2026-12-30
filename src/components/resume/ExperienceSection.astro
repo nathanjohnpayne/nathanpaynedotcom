@@ -53,7 +53,7 @@ const rendered = await Promise.all(
           <div class="resume-press">
             <p class="resume-press__label">In the press:</p>
             <ul class="resume-press__list">
-              {d.press.map((item) => (
+              {d.press.map((item: { outlet: string; year?: number; title: string; url: string }) => (
                 <li>
                   <a href={item.url} target="_blank" rel="noopener">
                     {item.title} <span class="link-arrow" aria-hidden="true">&nearr;</span>

@@ -79,10 +79,10 @@ related:
   - label: "Project: Five Across"
     href: "/projects/five-across/"
 aiUse:
-  statement: "At my direction, Claude wrote the first draft from the Matchline repository, and Codex later rewrote it in my voice. I supplied my real résumé example, wrote the three sentences weighing its two claims, and decided how the evidence and visuals should support that assessment. I approved that version and reviewed Claude's later changes before they went live: the bar-before-the-ruler lesson, the restart section, the corrected latency figures, a note that the résumé's cycle-time drop is an average, and wording clarifications, including a rewording of my first sentence so it names both claims."
+  statement: "At my direction, Claude wrote the first draft from the Matchline repository, and Codex later rewrote it in my voice. I supplied my real résumé example, wrote the three sentences weighing its two claims, and decided how the evidence and visuals should support that assessment. I approved that version and reviewed Claude's later changes before they went live: the bar-before-the-ruler lesson, the restart section, the corrected latency figures, notes that the résumé's cycle-time drop is an average and had more than one cause, and wording clarifications, including a rewording of my first sentence so it names both claims."
   reviewed:
-    content: "b43b589567e7a03fce5c863407af96381bc1772d2f08c71ac4ccc8d19cf9a108"
-    date: "2026-12-27"
+    content: "1ccf81a789c088e302d4b443705a75a6ab437f963be786b598d0703fac162fb7"
+    date: "2026-12-30"
 ---
 
 import ConstraintStrip from '../../components/projects/ConstraintStrip.astro';
@@ -150,7 +150,7 @@ export const ExtractedUnitV1Schema = z
   .strict();
 ```
 
-This one is mine. I labeled it from my own résumé on April 26, 2026, and the exhibit quotes [the fixture](https://github.com/nathanjohnpayne/matchline/blob/798df55c3caee2cf32745f1cee003647591fb4a8/tests/fixtures/expected-units/nathan-2026.json). The same claim is on my [published résumé](https://nathanpayne.com/resume/), with one correction: the drop from 7.4 to 4 days is the average, not the median this fixture says.
+This one is mine. I labeled it from my own résumé on April 26, 2026, and the exhibit quotes [the fixture](https://github.com/nathanjohnpayne/matchline/blob/798df55c3caee2cf32745f1cee003647591fb4a8/tests/fixtures/expected-units/nathan-2026.json). The same claim is on my [published résumé](https://nathanpayne.com/resume/), with two corrections: the drop from 7.4 to 4 days is the average, not the median this fixture says, and closing stale pull requests contributed to it along with AI review.
 
 <dl class="unit-exhibit">
   <div><dt>Claim</dt><dd>Introduced AI-powered PR review reducing median PR cycle time from 7.4 to 4 days, beating the 30% Q2 OKR target</dd></div>

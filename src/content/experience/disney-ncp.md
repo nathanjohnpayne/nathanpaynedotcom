@@ -19,7 +19,7 @@ press:
 highlights:
   ncpv3: "Conceived NCPv3 and secured approval for an $18.1M investment in a JavaScript/React runtime to run Disney's mature JavaScript app across five device families, so Disney could retire the parallel Rust app and merge two teams into one."
   vega-os: "Led Disney's launch on Amazon's Linux-based Vega OS (Kepler): Disney+, Hulu, and ESPN shipped on schedule with no measurable engagement impact."
-  pr-review-pipeline: "Introduced an AI-powered PR review pipeline that cut average PR cycle time from 7.4 to 4 days, beating the 30% Q2 OKR target."
+  pr-review-pipeline: "Introduced AI code review for an engineering squad. Between that and closing stale pull requests, the squad cut average PR cycle time from 7.4 to 4 days, beating its 30% Q2 OKR target."
   device-intelligence: "Replaced 40+ partner questionnaires with a Snowflake and Looker device-intelligence system supporting AV1/HEVC compliance across Germany and Brazil."
 ---
 
@@ -31,5 +31,5 @@ Led the SDK and platform layer that runs Disney+, Hulu, and ESPN on partner devi
 - **Rebuilt partner device intelligence from spreadsheets to structured data,** replacing 40+ inconsistent partner questionnaires with a two-tier qualification and certification system backed by Snowflake, Partner Portal data, and Looker dashboards. A German HEVC patent enforcement action forced the rebuild by exposing critical gaps in Disney's ability to pull partner device data on demand; the same system now supports AV1/HEVC compliance analysis across Germany and Brazil.
 - **Led On-Device Activation,** which lets subscribers who buy Disney+ through a pay-TV operator activate it on the operator's set-top box instead of finishing signup on the web. After it raised activation rates at launch partner SFR in France, co-wrote the plan with Partnerships to make it a standard partner process requiring no custom Disney development, then owned onboarding and certification across EMEA, LATAM, and APAC operators and launched with Fetch in Australia and Claro in Brazil.
 - **Shipped multiple ADK releases** adding live playback, ad playback, advanced video/audio format support, text-to-speech, encrypted audio, and a Sentry→Datadog observability migration, including ADK 4.0 GA in March 2026 with a hot-swappable DMP player.
-- **Introduced an AI-powered PR review pipeline** for the NCPF App Foundations squad, cutting average PR cycle time from 7.4 days to 4 and beating the 30% Q2 OKR target. Policy is now AI review plus two human reviewers, moving toward AI plus one.
+- **Introduced AI code review** for the NCPF App Foundations squad. Compared tools, chose CodeRabbit, took its contract through legal, and kept both human reviewers. Between AI review and closing stale pull requests, the squad cut average PR cycle time from 7.4 days to 4, beating its 30% Q2 OKR target.
 - **Owned platform health reporting** across Conviva, Sentry, and Datadog, narrating FPS, error rates, and Glimpse attribution to executives every week, and built automation to solve Sentry→Datadog dashboard portability.

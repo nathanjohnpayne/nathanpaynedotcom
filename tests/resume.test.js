@@ -906,17 +906,18 @@ describe('Resume — page structure', () => {
     expect(highlight.textContent).not.toContain('without requiring a parallel');
   });
 
-  it('states the current review policy on the PR-pipeline bullet', () => {
-    // #947. The metric alone read as a finished result; the policy sentence is
-    // what makes it a live process with a direction of travel.
+  it('credits both causes on the AI code review bullet, and states no current policy', () => {
+    // The squad was also closing stale pull requests, so the drop is not AI
+    // review's alone. The review-policy sentence #947 added is gone on purpose:
+    // it described Disney's policy after Nathan left.
     const bullet = [...document.querySelectorAll('.resume-experience .resume-prose li')].find(
-      (li) => li.textContent.includes('PR review pipeline'),
+      (li) => li.textContent.includes('Introduced AI code review'),
     );
-    expect(bullet, 'no PR-pipeline bullet found').not.toBeNull();
-    expect(bullet.textContent).toContain('beating the 30% Q2 OKR target');
-    expect(bullet.textContent).toContain(
-      'AI review plus two human reviewers, moving toward AI plus one',
-    );
+    expect(bullet, 'no AI code review bullet found').toBeDefined();
+    expect(bullet.textContent).toContain('kept both human reviewers');
+    expect(bullet.textContent).toContain('Between AI review and closing stale pull requests');
+    expect(bullet.textContent).toContain('beating its 30% Q2 OKR target');
+    expect(bullet.textContent).not.toContain('moving toward AI plus one');
   });
 
   it('renders two Certifications; CSP-PO is attributed to Scrum Alliance', () => {
@@ -2108,9 +2109,23 @@ describe('Resume — skim weighting', () => {
 
   it('states the PR cycle-time result as the average, and never as a weekly executive metric', () => {
     const text = document.querySelector('.resume-experience').textContent.replace(/\s+/g, ' ');
-    expect(text).toContain('cutting average PR cycle time from 7.4 days to 4');
+    expect(text).toContain('the squad cut average PR cycle time from 7.4 days to 4');
     expect(text).not.toMatch(/median PR cycle time/i);
     expect(text).not.toMatch(/PR cycle time to executives/i);
+
+    // Neither surface may credit the drop to AI review alone.
+    const cards = [...document.querySelectorAll('.resume-highlight')].map((card) =>
+      card.textContent.replace(/\s+/g, ' '),
+    );
+    expect(cards.length).toBeGreaterThan(0);
+    for (const surface of [text, ...cards]) {
+      expect(surface).not.toMatch(/pipeline that cut/i);
+      expect(surface).not.toMatch(/pipeline[^.]*cutting average/i);
+    }
+    const cycleTimeCards = cards.filter((card) => card.includes('PR cycle time'));
+    expect(cycleTimeCards).toHaveLength(1);
+    expect(cycleTimeCards[0]).toContain('AI code review');
+    expect(cycleTimeCards[0]).toContain('closing stale pull requests');
 
     // The bullet itself, so the metric cannot return elsewhere in its list.
     const health = [...document.querySelectorAll('.resume-experience li')].filter((li) =>
