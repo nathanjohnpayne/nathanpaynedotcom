@@ -2122,6 +2122,10 @@ describe('Resume — skim weighting', () => {
       expect(surface).not.toMatch(/pipeline that cut/i);
       expect(surface).not.toMatch(/pipeline[^.]*cutting average/i);
     }
+    const cycleTimeCards = cards.filter((card) => card.includes('PR cycle time'));
+    expect(cycleTimeCards).toHaveLength(1);
+    expect(cycleTimeCards[0]).toContain('AI code review');
+    expect(cycleTimeCards[0]).toContain('closing stale pull requests');
 
     // The bullet itself, so the metric cannot return elsewhere in its list.
     const health = [...document.querySelectorAll('.resume-experience li')].filter((li) =>
