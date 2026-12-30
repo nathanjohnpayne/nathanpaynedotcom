@@ -377,5 +377,25 @@ describe('toolchain pins (#825)', () => {
         `${nested} exists: two Markdown processors in one tree`,
       ).not.toContain(nested);
     });
+
+    it('the lockfile holds exactly one @astrojs/markdown-satteri', () => {
+      // The same silent failure through astro's default processor rather than
+      // the legacy one. Dependabot's astro 7.4.4 → 7.5.5 PR (#1642) bumped astro
+      // alone: astro 7.5.5 depends on @astrojs/markdown-satteri ^0.5.1 while
+      // @astrojs/mdx 8.1.2 peers ^0.4.0, and npm resolved it by nesting 0.5.1
+      // under astro and keeping 0.4.6 hoisted for mdx. No ERESOLVE, so `.md`
+      // and `.mdx` pages would have rendered through different Sätteri releases.
+      //
+      // Anchored on the package path itself, so a dependency nested *inside*
+      // the hoisted copy (its own @astrojs/internal-helpers, say) does not count.
+      const copies = Object.keys(lockfile.packages ?? {}).filter((key) =>
+        /(?:^|\/)node_modules\/@astrojs\/markdown-satteri$/.test(key),
+      );
+      expect(
+        copies,
+        'more than one @astrojs/markdown-satteri in the tree: move astro and ' +
+          '@astrojs/mdx to releases whose Sätteri ranges agree',
+      ).toEqual(['node_modules/@astrojs/markdown-satteri']);
+    });
   });
 });
