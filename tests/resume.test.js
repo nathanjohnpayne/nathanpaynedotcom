@@ -1554,7 +1554,7 @@ describe('Resume — PDF reading order and markers', () => {
     // extraction would satisfy none of them for the right reason.
     expect(emitted.built.length, 'the PDF extracted as (almost) no text').toBeGreaterThan(5000);
     expect(emitted.built, 'a known line of the résumé is missing').toContain(
-      normalizeForOrder('Conceived and led development of the CNN Magic Wall'),
+      normalizeForOrder("Led development and integration of CNN's Magic Wall"),
     );
   });
 
@@ -2088,7 +2088,8 @@ describe('Resume — skim weighting', () => {
     for (const [company, marker] of [
       ['AJ+', 'Renegotiated vendor contracts for $335K in annual savings'],
       ['Current TV', 'The War Room with Jennifer Granholm within 30 days of the acquisition'],
-      ['CNN', 'Conceived and led development of the CNN Magic Wall'],
+      // Curly: Markdown bodies render typographic apostrophes.
+      ['CNN', 'Led development and integration of CNN’s Magic Wall'],
     ]) {
       const prose = byCompany[company].querySelector('.resume-prose');
       expect(prose, `${company}: compact entry has no .resume-prose body`).toBeTruthy();
@@ -2104,7 +2105,18 @@ describe('Resume — skim weighting', () => {
   });
 
   it('keeps the CNN Magic Wall on the page', () => {
-    expect(document.querySelector('.resume-experience').textContent).toContain('Magic Wall');
+    const text = document.querySelector('.resume-experience').textContent.replace(/\s+/g, ' ');
+    expect(text).toContain('Magic Wall');
+
+    // Nathan led the wall's development and integration. The idea was not his
+    // alone, so neither surface may say he conceived, invented or designed it.
+    const cards = [...document.querySelectorAll('.resume-highlight')].map((card) =>
+      card.textContent.replace(/\s+/g, ' '),
+    );
+    expect(cards.filter((card) => card.includes('Magic Wall'))).toHaveLength(1);
+    for (const surface of [text, ...cards]) {
+      expect(surface).not.toMatch(/(conceived|invented|designed)[^.]*Magic Wall/i);
+    }
   });
 
   it('states the PR cycle-time result as the average, and never as a weekly executive metric', () => {
