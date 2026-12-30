@@ -1,3 +1,14 @@
+// @vitest-environment node
+//
+// This suite drives Node scripts and the site's Markdown processor; it touches
+// no DOM. It runs under Node rather than the config's default jsdom because the
+// fixture renderer below loads Shiki, and Shiki 4.6+ (pulled in by astro 7.5's
+// `shiki@^4.6.1` floor) decodes its inlined Oniguruma WASM with
+// `new Blob([...]).stream()`. jsdom replaces the global Blob with one that has
+// no `stream()`, so under jsdom the render fails before parsing anything
+// ("Failed to parse Markdown file \"undefined\": ... .stream is not a
+// function"). Astro itself only ever renders in Node, so this is also the
+// environment that matches the build the test speaks for.
 import { spawnSync } from 'node:child_process';
 import {
   accessSync,
