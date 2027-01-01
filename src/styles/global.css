@@ -994,6 +994,23 @@ html[data-fonts-pending] .panel-label {
   line-height: 1.3;
 }
 
+/* The fifth post shows only where it costs the open About panel no hidden text
+   (#1629). Composition: the square is min(95vw, 95vh), so the panel needs room
+   on BOTH axes, and five links stop fitting when either one is 1036px or less
+   (1037px in Firefox). 1050px leaves at least 11px spare; the measurements are
+   in specs/responsive-layout.md requirement 15. Stack: no cap, so all five
+   show. Hiding is the default and `display: none` is the mechanism, so a hidden
+   link is also out of the accessibility tree and the tab order. */
+.writing-list__posts li:nth-child(n + 5) {
+  display: none;
+}
+
+@media (max-width: 1023px), (max-height: 839px), (min-width: 1050px) and (min-height: 1050px) {
+  .writing-list__posts li:nth-child(n + 5) {
+    display: list-item;
+  }
+}
+
 .writing-list .writing-link {
   font-size: 0.85rem;
   line-height: 1.3;
