@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import { afterAll, beforeAll, describe, it, expect, beforeEach } from 'vitest';
 import { existsSync, readFileSync } from 'fs';
 import { resolve } from 'path';
 import {
@@ -7,7 +7,9 @@ import {
   findFilesRecursively,
 } from '../scripts/lib/blog-file-inventory.mjs';
 import { parseFrontmatter } from '../scripts/lib/parse-frontmatter.mjs';
+import { serveStatic } from '../src/integrations/og-images.mjs';
 import { EXPECTED_HOMEPAGE_WRITING } from './helpers/blog-editorial-order.js';
+import { FIFTH_WRITING_LINK_VIEWPORTS } from './helpers/homepage-writing-viewports.js';
 import { writeSanitizedDOM } from './helpers/dom.js';
 
 // Guards the homepage Writing block against the drift reported in #523. The
@@ -26,7 +28,7 @@ const CONTENT_DIR = resolve(__dirname, '../src/content/blog');
 
 // Mirrors HOMEPAGE_WRITING_LIMIT in src/lib/blog-order.ts, which the schema
 // also enforces as the maximum `homepageRank`.
-const WRITING_LIST_LIMIT = 4;
+const WRITING_LIST_LIMIT = 5;
 
 const allPosts = findBlogMarkdownFiles(CONTENT_DIR).map((filePath) => ({
   slug: blogSlugFromPath(filePath, CONTENT_DIR),
@@ -160,6 +162,48 @@ describe('homepage Writing block (#523)', () => {
     expect(exit.textContent.replace(/→/g, '').replace(/\s+/g, ' ').trim()).toBe('View all writing');
     expect(exit.closest('.now-ribbon'), 'the exit is not on the About ribbon').not.toBeNull();
   });
+});
+
+// #1629 — all five links are in the HTML at every viewport, and CSS decides
+// whether the fifth is rendered. JSDOM evaluates no media queries, so this reads
+// the built page in a real browser. Whether the panel has room for what it shows
+// is asserted with the panel open, in tests/responsive/home-writing-fifth-link.spec.ts.
+describe('homepage Writing list shows the fifth post only where it fits (#1629)', () => {
+  let server;
+  let port;
+  let browser;
+
+  beforeAll(async () => {
+    const { chromium } = await import('playwright');
+    ({ server, port } = await serveStatic('dist'));
+    browser = await chromium.launch();
+  });
+
+  afterAll(async () => {
+    await browser?.close();
+    server?.closeAllConnections?.();
+    server?.close();
+  });
+
+  it.each(FIFTH_WRITING_LINK_VIEWPORTS)(
+    '$width x $height ($layout): fifth link shown is $fifth',
+    async ({ width, height, fifth }) => {
+      const page = await browser.newPage({ viewport: { width, height } });
+      try {
+        await page.goto(`http://127.0.0.1:${port}/`);
+        const shown = await page
+          .locator('.writing-list a')
+          .evaluateAll((links) =>
+            links.filter((a) => a.getClientRects().length > 0).map((a) => a.getAttribute('href')),
+          );
+        expect(shown).toEqual(
+          EXPECTED_HOMEPAGE_WRITING.slice(0, fifth ? 5 : 4).map((slug) => `/blog/${slug}/`),
+        );
+      } finally {
+        await page.close();
+      }
+    },
+  );
 });
 
 // #892 — the homepage Builds grid is hand-authored markup that mirrors the
