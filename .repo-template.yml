@@ -8,6 +8,8 @@ spec_test_map:
     - receptionist/tests/test_calcom.py
     - receptionist/tests/test_analytics.py
     - receptionist/tests/test_session_cap.py
-  book-page: tests/book.test.js
+  book-page:
+    - tests/book.test.js
+    - tests/booking-drift.test.js
   brand-page: tests/brand.test.js
   how-i-write: tests/how-i-write.test.js

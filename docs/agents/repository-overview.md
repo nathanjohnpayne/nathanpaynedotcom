@@ -96,6 +96,9 @@ styles/                     Repository-owned Vale rules for prose linting
 .github/workflows/build-artifact.yml
                              Push to main: credential-free production build,
                              attested dist/ archive; the only source scripts/deploy-artifact.sh deploys (#1238)
+.github/workflows/booking-drift.yml
+                             Weekly + manual: scripts/booking-drift.mjs compares the booking collection with
+                             Cal.com's public event types and opens or comments on one issue (#1575)
 docs/                       Extended documentation (agent processes)
 screenshots/og/             Checked-in OG card references (see below)
 .github/screenshots/        PR, issue, and generated audit screenshot evidence

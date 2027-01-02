@@ -1,0 +1,44 @@
+# Weekly check that /book/ still matches the public event types on Cal.com
+# (#1575; specs/book-page.md § Keeping it current). The page is mirrored by
+# hand and the build never calls Cal.com, so this is the only thing that
+# notices drift. It reads Cal.com without a key. On drift it opens one issue,
+# or comments on the open one; a response it cannot read fails the run.
+
+name: Booking Drift
+
+on:
+  schedule:
+    - cron: "23 14 * * 1"
+  workflow_dispatch:
+
+concurrency:
+  group: booking-drift
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  booking-drift:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+
+      - name: Compare /book/ with Cal.com
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/booking-drift.mjs --issue
